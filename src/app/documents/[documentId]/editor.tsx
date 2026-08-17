@@ -11,6 +11,8 @@ import TableHeader from '@tiptap/extension-table-header'
 import Image from '@tiptap/extension-image'
 import ImageResize from 'tiptap-extension-resize-image'
 import Underline from '@tiptap/extension-underline'
+import TextStyle from '@tiptap/extension-text-style'
+import FontFamily from '@tiptap/extension-font-family'
 
 import { useEditorStore } from '@/store/use-editor-store';
 
@@ -51,6 +53,8 @@ export const Editor = () => {
 
     extensions: [
         StarterKit,
+        FontFamily,
+        TextStyle,
         TaskItem.configure({
             nested:true
         }),
@@ -61,7 +65,8 @@ export const Editor = () => {
         TableHeader,
         Image,
         ImageResize,
-        Underline
+        Underline,
+
     ],
      content: '<p>Hello World!</p>',
     })
