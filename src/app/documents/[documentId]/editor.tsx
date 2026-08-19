@@ -15,6 +15,7 @@ import TextStyle from '@tiptap/extension-text-style'
 import FontFamily from '@tiptap/extension-font-family'
 import Highlight from '@tiptap/extension-highlight'
 import { Color } from '@tiptap/extension-color'
+import Link from '@tiptap/extension-link'
 
 import { useEditorStore } from '@/store/use-editor-store';
 
@@ -71,7 +72,12 @@ export const Editor = () => {
         Highlight.configure({
             multicolor: true
         }),
-        Color
+        Color,
+        Link.configure({
+            openOnClick:false,
+            autolink: true,
+            defaultProtocol: "https"
+        })
     ],
      content: '<p>Hello World!</p>',
     })
