@@ -1,6 +1,6 @@
 "use client";
 
-import { BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, UnderlineIcon, Undo2Icon, UploadIcon } from "lucide-react"
+import { AlignCenterIcon, AlignJustifyIcon, AlignLeftIcon, AlignRightIcon, BoldIcon, ChevronDownIcon, HighlighterIcon, ImageIcon, ItalicIcon, Link2Icon, ListIcon, ListOrderedIcon, ListTodoIcon, LucideIcon, MessageSquarePlusIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, SearchIcon, SpellCheckIcon, UnderlineIcon, Undo2Icon, UploadIcon } from "lucide-react"
 import { type ColorResult, CompactPicker } from "react-color"
 
 import { cn } from '@/lib/utils'
@@ -12,6 +12,105 @@ import { type Level } from "@tiptap/extension-heading";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import TextAlign from "@tiptap/extension-text-align";
+
+const ListButton = () => {
+    const { editor } = useEditorStore()
+
+    const lists = [
+        {
+            label: "Bullet List",
+            icon: ListIcon,
+            isActive: () => editor?.isActive("bulletlist"),
+            onclick: () => editor?.chain().focus().toggleBulletList().run()
+        },
+        {
+            label: "Ordered List",
+            icon: ListOrderedIcon,
+            isActive: () => editor?.isActive("orderedlist"),
+            onclick: () => editor?.chain().focus().toggleOrderedList().run()
+        }
+    ]
+
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <button className= "h-7 min-w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80"
+                >
+                    <ListIcon className="size-4"/>
+                </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="p-1 flex flex-col gap-y-1 z-50 bg-white shadow-md rounded-md">
+                {lists.map(({ label, icon: Icon, onclick, isActive }) => (
+                    <button
+                        key={label}
+                        onClick={onclick}
+                        className={cn(
+                            "flex items-center gap-x-2 px-2 py-1 rounded-sm hover:bg-neutral-200/80",
+                            isActive() && "bg-neutral-200/80"
+                        )}
+                    >
+                        <Icon className="size-4"/>
+                        <span className="text-sm">{label}</span>
+                    </button>
+                ))}
+            </DropdownMenuContent>
+        </DropdownMenu>
+    )
+}
+
+const AlignButton = () => {
+    const { editor } = useEditorStore()
+
+    const alignments = [
+        {
+            label: "Align Left",
+            value: "left",
+            icon: AlignLeftIcon
+        },
+        {
+            label: "Align Center",
+            value: "center",
+            icon: AlignCenterIcon
+        },
+        {
+            label: "Align Right",
+            value: "right",
+            icon: AlignRightIcon
+        },
+        {
+            label: "Align Justify",
+            value: "justify",
+            icon: AlignJustifyIcon
+        }
+    ]
+
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <button className= "h-7 min-w-7 shrink-0 flex flex-col items-center justify-center rounded-sm hover:bg-neutral-200/80"
+                >
+                    <AlignLeftIcon className="size-4"/>
+                </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="p-1 flex flex-col gap-y-1 z-50 bg-white shadow-md rounded-md">
+                {alignments.map(({ label, value, icon: Icon }) => (
+                    <button
+                        key={value}
+                        onClick={() => editor?.chain().focus().setTextAlign(value).run()}
+                        className={cn(
+                            "flex items-center gap-x-2 px-2 py-1 rounded-sm hover:bg-neutral-200/80",
+                            editor?.isActive({ textAlign: value }) && "bg-neutral-200/80"
+                        )}
+                    >
+                        <Icon className="size-4"/>
+                        <span className="text-sm">{label}</span>
+                    </button>
+                ))}
+            </DropdownMenuContent>
+        </DropdownMenu>
+    )
+}
 
 const ImageButton = () => {
     const { editor } = useEditorStore()
@@ -401,9 +500,9 @@ export const Toolbar = () => {
             <Separator orientation="vertical" className="h-6 bg-neutral-300"/>
             <LinkButton />
             <ImageButton />
-            {/*TODO align */}
+            <AlignButton />
             {/*TODO line height */}
-            {/*TODO list */}
+            <ListButton />
             {sections[2].map((item) => (
                 <ToolbarButton key={item.label} {...item}/>
             ))}
