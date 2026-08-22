@@ -7,8 +7,48 @@ import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, Me
 import { DocumentInput } from "./document-input"
 import { BoldIcon, FileIcon, FileJsonIcon, FilePenIcon, FilePlusIcon, FileTextIcon, GlobeIcon, ItalicIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, StrikethroughIcon, TextIcon, TrashIcon, UnderlineIcon, Undo2Icon } from "lucide-react"
 import { BsFilePdf } from "react-icons/bs"
+import { useEditorStore } from "@/store/use-editor-store"
+
 
 export const Navbar = () => {
+    const { editor } = useEditorStore()
+    const insertTable = ({rows, cols }: {rows: number, cols: number}) => {
+        editor?.chain().focus().insertTable({rows, cols, withHeaderRow: false}).run()
+    }
+    const onDownload = (blob: Blob, filename: string) => {
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement("a")
+        a.href = url
+        a.download = filename
+        a.click()
+    }
+    const onSaveJSON = () => {
+        if(!editor) return
+
+        const content = editor.getJSON()
+        const blob = new Blob([JSON.stringify(content)], {
+            type: "appication/json"
+        })
+        onDownload(blob, `document.json`) //TODO use doc nme
+    }
+    const onSaveHTML = () => {
+        if(!editor) return
+
+        const content = editor.getHTML()
+        const blob = new Blob([content], {
+            type: "text/html"
+        })
+        onDownload(blob, `document.html`) //TODO use doc nme
+    }
+    const onSaveText = () => {
+        if(!editor) return
+
+        const content = editor.getText()
+        const blob = new Blob([content], {
+            type: "text/plain"
+        })
+        onDownload(blob, `document.txt`) //TODO use doc nme
+    }
     return (
         <nav className="flex items-center justify-between">
             <div className="flex gap-2 items-center">
@@ -20,29 +60,29 @@ export const Navbar = () => {
                   <div className="flex">
                     <Menubar className="border-none bg-white shadow-none h-auto p-0">
                         <MenubarMenu>
-                            <MenubarTrigger className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
+                            <MenubarTrigger className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-neutral-200/80 h-auto">
                                 File
                             </MenubarTrigger>
-                            <MenubarContent className="print:hidden bg-white">
+                            <MenubarContent className="print:hidden bg-white border-none">
                                 <MenubarSub>
                                     <MenubarSubTrigger>
                                         <FileIcon className="size-4 mr-2" />
                                         Save
                                     </MenubarSubTrigger>
-                                    <MenubarSubContent className="bg-white">
-                                        <MenubarItem>
+                                    <MenubarSubContent className="bg-white border-none">
+                                        <MenubarItem onClick={onSaveJSON}>
                                             <FileJsonIcon className="size-4 mr-2" />
                                             JSON
                                         </MenubarItem>
-                                        <MenubarItem>
+                                        <MenubarItem onClick={onSaveHTML}>
                                             <GlobeIcon className="size-4 mr-2"/>
                                             HTML
                                         </MenubarItem>
-                                        <MenubarItem>
+                                        <MenubarItem onClick={() => window.print()}>
                                             <BsFilePdf className="size-4 mr-2"/>
                                             PDF
                                         </MenubarItem>
-                                        <MenubarItem>
+                                        <MenubarItem onClick={onSaveText}>
                                             <FileTextIcon className="size-4 mr-2" />
                                             Text
                                         </MenubarItem>
@@ -69,38 +109,38 @@ export const Navbar = () => {
                             </MenubarContent>
                         </MenubarMenu>
                         <MenubarMenu>
-                            <MenubarTrigger className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
+                            <MenubarTrigger className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-neutral-200/80 h-auto">
                                 Edit
                             </MenubarTrigger>
-                            <MenubarContent className="bg-white">
-                                <MenubarItem>
+                            <MenubarContent className="bg-white border-none">
+                                <MenubarItem onClick={() => editor?.chain().focus().undo().run()}>
                                     <Undo2Icon className="size-4 mr-2"/>
                                     Undo <MenubarShortcut>⌘Z</MenubarShortcut>
                                 </MenubarItem>
-                                <MenubarItem>
+                                <MenubarItem onClick={() => editor?.chain().focus().redo().run()}>
                                     <Redo2Icon className="size-4 mr-2"/>
                                     Redo <MenubarShortcut>⌘Y</MenubarShortcut>
                                 </MenubarItem>
                             </MenubarContent>
                         </MenubarMenu>
                         <MenubarMenu>
-                            <MenubarTrigger className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
+                            <MenubarTrigger className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-neutral-200/80 h-auto">
                                 Insert
                             </MenubarTrigger>
-                            <MenubarContent className="bg-white">
+                            <MenubarContent className="bg-white border-none">
                                 <MenubarSub>
                                     <MenubarSubTrigger>Table</MenubarSubTrigger>
-                                    <MenubarSubContent className="bg-white">
-                                        <MenubarItem>
+                                    <MenubarSubContent className="bg-white border-none">
+                                        <MenubarItem onClick={() => insertTable({rows: 1, cols: 1})}>
                                             1 x 1
                                         </MenubarItem>
-                                        <MenubarItem>
+                                        <MenubarItem onClick={() => insertTable({rows: 2, cols: 2})}>
                                             2 x 2
                                         </MenubarItem>
-                                        <MenubarItem>
+                                        <MenubarItem onClick={() => insertTable({rows: 3, cols: 3})}>
                                             3 x 3
                                         </MenubarItem>
-                                        <MenubarItem>
+                                        <MenubarItem onClick={() => insertTable({rows: 4, cols: 4})}>
                                             4 x 4
                                         </MenubarItem>
                                     </MenubarSubContent>
@@ -108,35 +148,35 @@ export const Navbar = () => {
                             </MenubarContent>
                         </MenubarMenu>
                         <MenubarMenu>
-                            <MenubarTrigger className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
+                            <MenubarTrigger className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-neutral-200/80 h-auto">
                                 Format
                             </MenubarTrigger>
-                            <MenubarContent className="bg-white">
+                            <MenubarContent className="bg-white border-none">
                                 <MenubarSub>
                                     <MenubarSubTrigger>
                                         <TextIcon className="size-4 mr-2"/>
                                         Text
                                     </MenubarSubTrigger>
-                                    <MenubarSubContent className="bg-white">
-                                        <MenubarItem>
+                                    <MenubarSubContent className="bg-white border-none">
+                                        <MenubarItem onClick={() => editor?.chain().focus().toggleBold().run()}>
                                             <BoldIcon className="size-4 mr-2"/>
                                             Bold <MenubarShortcut>⌘B</MenubarShortcut>
                                         </MenubarItem>
-                                        <MenubarItem>
+                                        <MenubarItem onClick={() => editor?.chain().focus().toggleItalic().run()}>
                                             <ItalicIcon className="size-4 mr-2"/>
                                             Italic <MenubarShortcut>⌘I</MenubarShortcut>
                                         </MenubarItem>
-                                        <MenubarItem>
+                                        <MenubarItem onClick={() => editor?.chain().focus().toggleUnderline().run()}>
                                             <UnderlineIcon className="size-4 mr-2"/>
                                             Underline <MenubarShortcut>⌘U</MenubarShortcut>
                                         </MenubarItem>
-                                        <MenubarItem>
+                                        <MenubarItem onClick={() => editor?.chain().focus().toggleStrike().run()}>
                                             <StrikethroughIcon className="size-4 mr-2"/>
-                                            <span>Strikethrough&nbsp;</span> <MenubarShortcut>⌘S</MenubarShortcut>
+                                            <span>Strikethrough&nbsp;&nbsp;</span> <MenubarShortcut>⌘S</MenubarShortcut>
                                         </MenubarItem>
                                     </MenubarSubContent>
                                 </MenubarSub>
-                                <MenubarItem>
+                                <MenubarItem onClick={() => editor?.chain().focus().unsetAllMarks().run()}>
                                     <RemoveFormattingIcon className="size-4 mr-2"/>
                                     Clear Formatting
                                 </MenubarItem>
