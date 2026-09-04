@@ -1,10 +1,32 @@
 "use client";
 
-import { ConvexProvider, ConvexReactClient } from "convex/react";
+import { ConvexAuthNextjsProvider } from "@convex-dev/auth/nextjs";
+import { ConvexReactClient, Authenticated, Unauthenticated, AuthLoading } from "convex/react";
+import { SignIn } from "../app/SignIn/page";
+import { SignOut } from "../app/SignOut/page";
+
 import { ReactNode } from "react";
 
 const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export function ConvexClientProvider({ children }: { children: ReactNode }) {
-  return <ConvexProvider client={convex}>{children}</ConvexProvider>;
+  return (
+    <ConvexAuthNextjsProvider 
+      client={convex}
+    >
+      <Authenticated>
+        {children}
+        <SignOut />
+      </Authenticated>
+      <Unauthenticated>
+        <SignIn/>
+        <div>
+          <p>Please log in</p>
+        </div>
+      </Unauthenticated>
+      <AuthLoading>
+        <p>Loading...</p>
+      </AuthLoading>
+    </ConvexAuthNextjsProvider>
+  );
 }
