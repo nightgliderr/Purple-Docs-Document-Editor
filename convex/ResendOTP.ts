@@ -19,14 +19,28 @@ export const ResendOTP = Resend({
   async sendVerificationRequest({ identifier: email, provider, token }) {
     const resend = new ResendAPI(provider.apiKey);
     const { error } = await resend.emails.send({
-      from: "My App <onboarding@resend.dev>",
+      from: "FreeDocs <onboarding@resend.dev>",
       to: [email],
-      subject: `Sign in to My App`,
-      text: "Your code is " + token,
+      subject: `FreeDocs Verficication Code`,
+      text: `Your verficication code is: ${token}. This code will expire shortly. `,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 460px; margin: 0 auto; padding: 24px; background-color: #faf5ff; border-radius: 8px; border: 1px solid #e9d5ff;">
+          <h2 style="color: #9333ea; margin-top: 0; font-size: 20px;">Welcome to Docs</h2>
+          <p style="color: #4b5563; font-size: 14px; line-height: 1.5;">
+            Please use the verification code below to sign in to your account:
+          </p>
+          <div style="background-color: #ffffff; border: 1px solid #d8b4fe; border-radius: 6px; padding: 16px; text-align: center; margin: 20px 0;">
+            <span style="font-size: 28px; font-weight: bold; letter-spacing: 4px; color: #7e22ce;">${token}</span>
+          </div>
+          <p style="color: #6b7280; font-size: 12px; line-height: 1.4;">
+            If you didn't request this code, you can safely ignore this email.
+          </p>
+        </div>
+      `,
     });
  
     if (error) {
-      throw new Error("Could not send");
+      throw new Error("Failed to send verification email");
     }
   },
 });

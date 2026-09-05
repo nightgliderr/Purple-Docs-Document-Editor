@@ -13,7 +13,12 @@ import type {
   FilterApi,
   FunctionReference,
 } from "convex/server";
+import type * as ResendOTP from "../ResendOTP.js";
+import type * as ResendOTPPasswordReset from "../ResendOTPPasswordReset.js";
+import type * as auth from "../auth.js";
 import type * as documents from "../documents.js";
+import type * as emails from "../emails.js";
+import type * as http from "../http.js";
 
 /**
  * A utility for referencing Convex functions in your app's API.
@@ -24,7 +29,12 @@ import type * as documents from "../documents.js";
  * ```
  */
 declare const fullApi: ApiFromModules<{
+  ResendOTP: typeof ResendOTP;
+  ResendOTPPasswordReset: typeof ResendOTPPasswordReset;
+  auth: typeof auth;
   documents: typeof documents;
+  emails: typeof emails;
+  http: typeof http;
 }>;
 export declare const api: FilterApi<
   typeof fullApi,
