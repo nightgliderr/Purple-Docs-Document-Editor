@@ -4,7 +4,7 @@ import { RandomReader, generateRandomString } from "@oslojs/crypto/random";
  
 export const ResendOTP = Resend({
   id: "resend-otp",
-  apiKey: process.env.AUTH_RESEND_KEY,
+  apiKey: process.env.RESEND_API_KEY,
   async generateVerificationToken() {
     const random: RandomReader = {
       read(bytes) {
@@ -21,8 +21,8 @@ export const ResendOTP = Resend({
     const { error } = await resend.emails.send({
       from: "FreeDocs <onboarding@resend.dev>",
       to: [email],
-      subject: `FreeDocs Verficication Code`,
-      text: `Your verficication code is: ${token}. This code will expire shortly. `,
+      subject: `FreeDocs Verification Code`,
+      text: `Your verification code is: ${token}. This code will expire shortly.`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 460px; margin: 0 auto; padding: 24px; background-color: #faf5ff; border-radius: 8px; border: 1px solid #e9d5ff;">
           <h2 style="color: #9333ea; margin-top: 0; font-size: 20px;">Welcome to Docs</h2>

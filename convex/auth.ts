@@ -3,5 +3,9 @@ import { Password } from "@convex-dev/auth/providers/Password";
 import { ResendOTP } from "./ResendOTP";
 
 export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
-  providers: [Password({ verify: ResendOTP })],
+  providers: [
+    Password({
+      verify: ResendOTP,
+    }),
+  ],
 });

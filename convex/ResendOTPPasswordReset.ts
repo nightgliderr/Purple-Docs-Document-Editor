@@ -4,7 +4,7 @@ import { RandomReader, generateRandomString } from "@oslojs/crypto/random";
  
 export const ResendOTPPasswordReset = Resend({
   id: "resend-otp",
-  apiKey: process.env.AUTH_RESEND_KEY,
+  apiKey: process.env.RESEND_API_KEY,
   async generateVerificationToken() {
     const random: RandomReader = {
       read(bytes) {
@@ -19,10 +19,24 @@ export const ResendOTPPasswordReset = Resend({
   async sendVerificationRequest({ identifier: email, provider, token }) {
     const resend = new ResendAPI(provider.apiKey);
     const { error } = await resend.emails.send({
-      from: "My App <onboarding@resend.dev>",
+      from: "FreeDocs <onboarding@resend.dev>",
       to: [email],
-      subject: `Reset your password in My App`,
-      text: "Your password reset code is " + token,
+      subject: `Reset your password in FreeDocs`,
+      text: `Your password reset code is: ${token}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 460px; margin: 0 auto; padding: 24px; background-color: #faf5ff; border-radius: 8px; border: 1px solid #e9d5ff;">
+          <h2 style="color: #9333ea; margin-top: 0; font-size: 20px;">Welcome to Docs</h2>
+          <p style="color: #4b5563; font-size: 14px; line-height: 1.5;">
+            Please use the verification code below to sign in to your account:
+          </p>
+          <div style="background-color: #ffffff; border: 1px solid #d8b4fe; border-radius: 6px; padding: 16px; text-align: center; margin: 20px 0;">
+            <span style="font-size: 28px; font-weight: bold; letter-spacing: 4px; color: #7e22ce;">${token}</span>
+          </div>
+          <p style="color: #6b7280; font-size: 12px; line-height: 1.4;">
+            If you didn't request this code, you can safely ignore this email.
+          </p>
+        </div>
+      `,
     });
  
     if (error) {
