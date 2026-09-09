@@ -13,7 +13,7 @@ export const ResendOTP = Resend({
     };
  
     const alphabet = "0123456789";
-    const length = 8;
+    const length = 6;
     return generateRandomString(random, alphabet, length);
   },
   async sendVerificationRequest({ identifier: email, provider, token }) {
@@ -33,7 +33,7 @@ export const ResendOTP = Resend({
             <span style="font-size: 28px; font-weight: bold; letter-spacing: 4px; color: #7e22ce;">${token}</span>
           </div>
           <p style="color: #6b7280; font-size: 12px; line-height: 1.4;">
-            If you didn't request this code, you can safely ignore this email.
+            FreeDocs is not an official software.
           </p>
         </div>
       `,

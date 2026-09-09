@@ -8,7 +8,7 @@ export const sendWelcomeEmail = internalAction({
     name: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
-    const resend = new ResendAPI(process.env.AUTH_RESEND_KEY);
+    const resend = new ResendAPI(process.env.RESEND_API_KEY);
     const displayName = args.name ? args.name : "there";
 
     await resend.emails.send({
@@ -25,7 +25,7 @@ export const sendWelcomeEmail = internalAction({
             <a href="http://localhost:3000" style="background-color: #9333ea; color: #ffffff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px;">Open Docs</a>
           </div>
           <p style="color: #6b7280; font-size: 12px; line-height: 1.4;">
-            If you didn't create an account, you can safely ignore this email.
+            FreeDocs is not an official software.
           </p>
         </div>
       `,

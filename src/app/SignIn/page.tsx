@@ -33,6 +33,19 @@ export function SignIn() {
               }}
               className="mt-8 space-y-4"
             >
+
+              {step === "signUp" && (
+                <div>
+                  <label className="block text-sm font-medium text-gray-700">Name (Optional)</label>
+                  <input
+                    name="name"
+                    type="text"
+                    placeholder="John Doe"
+                    className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 shadow-sm hover:border-purple-500 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 sm:text-sm transition-colors"
+                  />
+                </div>
+              )}
+
               <div>
                 <label className="block text-sm font-medium text-gray-700">Email</label>
                 <input
@@ -72,7 +85,7 @@ export function SignIn() {
                   }}
                   className="text-sm text-purple-600 hover:text-purple-500 font-medium transition-colors"
                 >
-                  {step === "signIn" ? "Don't have an account? Sign up" : "Already have an account? Sign in"}
+                  {step === "signIn" ? "Don't have an account?  Sign up" : "Already have an account?  Sign in"}
                 </button>
               </div>
             </form>
