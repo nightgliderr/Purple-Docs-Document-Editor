@@ -6,6 +6,7 @@ import { SignIn } from "../app/SignIn/page";
 import { SignOut } from "../app/SignOut/page";
 
 import { ReactNode } from "react";
+import { FullscreenLoader } from "./fullscreen-loader";
 
 const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
@@ -16,7 +17,6 @@ export function ConvexClientProvider({ children }: { children: ReactNode }) {
     >
       <Authenticated>
         {children}
-        <SignOut />
       </Authenticated>
       <Unauthenticated>
         <SignIn/>
@@ -25,7 +25,7 @@ export function ConvexClientProvider({ children }: { children: ReactNode }) {
         </div>
       </Unauthenticated>
       <AuthLoading>
-        <p>Loading...</p>
+        <FullscreenLoader label="Loading..."/>
       </AuthLoading>
     </ConvexAuthNextjsProvider>
   );

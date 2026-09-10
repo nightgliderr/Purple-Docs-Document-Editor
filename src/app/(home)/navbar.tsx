@@ -1,6 +1,8 @@
 import Link from "next/link"
 import Image from "next/image"
 import { SearchInput } from "./search-input"
+import { UserProfileButton } from "@/components/profile-pic-button"
+
 
 export const Navbar = () => {
     return (
@@ -12,7 +14,7 @@ export const Navbar = () => {
                 <h3 className="text-xl">Docs</h3>
             </div>
             <SearchInput />
-            <div />
+            <UserProfileButton />
         </nav>
     )
 }
