@@ -9,7 +9,6 @@ import Image from "next/image";
 import { SignOut } from "@/app/SignOut/page";
 
 export function UserProfileButton() {
-  const { signOut } = useAuthActions();
   const viewer = useQuery(api.users.viewer);
 
   const imageUrl = viewer?.image;
