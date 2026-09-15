@@ -1,6 +1,8 @@
-import { parseAsString, useQueryState } from "nuqs"
+import { parseAsString, useQueryState } from "nuqs";
 
-export function useSearchParam(key: string) {
-    return useQueryState(key, parseAsString.withDefault("").withOptions({clearOnDefault: true})
+export function useSearchParam() {
+    return useQueryState(
+        "search",
+        parseAsString.withDefault("").withOptions({ clearOnDefault: true }),
     )
 }
