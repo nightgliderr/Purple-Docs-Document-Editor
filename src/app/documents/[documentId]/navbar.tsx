@@ -8,6 +8,8 @@ import { DocumentInput } from "./document-input"
 import { BoldIcon, FileIcon, FileJsonIcon, FilePenIcon, FilePlusIcon, FileTextIcon, GlobeIcon, ItalicIcon, PrinterIcon, Redo2Icon, RemoveFormattingIcon, StrikethroughIcon, TextIcon, TrashIcon, UnderlineIcon, Undo2Icon } from "lucide-react"
 import { BsFilePdf } from "react-icons/bs"
 import { useEditorStore } from "@/store/use-editor-store"
+import { UserProfileButton } from "@/components/profile-pic-button"
+import { OrganizationSwitcher } from "@/components/organization-switcher"
 
 
 export const Navbar = () => {
@@ -185,6 +187,10 @@ export const Navbar = () => {
                     </Menubar>
                   </div>
                </div>
+            </div>
+            <div className="flex gap-3 items-center pl-6">
+                <OrganizationSwitcher />
+                <UserProfileButton />
             </div>
         </nav>
     )

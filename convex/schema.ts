@@ -4,6 +4,29 @@ import { authTables } from "@convex-dev/auth/server";
 
 export default defineSchema({
     ...authTables,
+
+    organizations: defineTable({
+      name: v.string(),
+      slug: v.string(),
+      ownerId: v.id("users"),
+    }),
+
+    organizationMembers: defineTable({
+      userId: v.id("users"),
+      organizationId: v.id("organizations"),
+      role: v.union(v.literal("owner"), v.literal("admin"), v.literal("member")),
+    })
+      .index("by_user_id", ["userId"])
+      .index("by_organization_id", ["organizationId"])
+      .index("by_user_and_org", ["userId", "organizationId"]),
+
+    organizationInvites: defineTable({
+      organizationId: v.id("organizations"),
+      email: v.string(),
+      invitedBy: v.id("users"),
+      status: v.string(),
+    }).index("by_org", ["organizationId"]),
+ 
     documents: defineTable({
         title: v.string(),
         initialContent: v.optional(v.string()),

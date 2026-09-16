@@ -2,6 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { SearchInput } from "./search-input"
 import { UserProfileButton } from "@/components/profile-pic-button"
+import { OrganizationSwitcher } from "@/components/organization-switcher"
 
 
 export const Navbar = () => {
@@ -14,7 +15,10 @@ export const Navbar = () => {
                 <h3 className="text-xl">Docs</h3>
             </div>
             <SearchInput />
-            <UserProfileButton />
+            <div className="flex gap-3 items-center pl-6">
+                <OrganizationSwitcher />
+                <UserProfileButton />
+            </div>
         </nav>
     )
 }

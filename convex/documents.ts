@@ -1,7 +1,6 @@
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { paginationOptsValidator } from "convex/server";
-import { equal } from "assert";
 
 export const create = mutation({
   args: { title: v.optional(v.string()), initialContent: v.optional(v.string()) },
@@ -12,9 +11,12 @@ export const create = mutation({
       throw new ConvexError("Unauthorized")
     }
 
+    const organizationId = (user.organization_id ?? undefined) as | string | undefined
+
     return await ctx.db.insert("documents", {
       title: args.title ?? "Untitled Document",
       ownerId: user.subject,
+      organizationId,
       initialContent: args.initialContent
     })
   }
@@ -28,6 +30,17 @@ export const get = query({
       throw new ConvexError("Unauthorized")
     }
 
+    const organizationId = (user.organization_id ?? undefined) as | string | undefined
+
+    //searching organization
+    if(search && organizationId) {
+      return await ctx.db
+        .query("documents")
+        .withSearchIndex("search_title", (q) =>
+          q.search("title", search).eq("organizationId", organizationId)
+        ).paginate(paginationOpts)
+    }
+    //searching personal
     if(search) {
       return await ctx.db
         .query("documents")
@@ -35,6 +48,12 @@ export const get = query({
           q.search("title", search).eq("ownerId", user.subject)).paginate(paginationOpts)
     }
 
+    //organization docs
+    if(organizationId) {
+      return await ctx.db.query("documents").withIndex("by_organization_id", (q) => q.eq("organizationId", organizationId)).paginate(paginationOpts);
+    }
+
+    //personal docs
     return await ctx.db.query("documents").withIndex("by_owner_id", (q) => q.eq("ownerId", user.subject)).paginate(paginationOpts);
   },
 });
