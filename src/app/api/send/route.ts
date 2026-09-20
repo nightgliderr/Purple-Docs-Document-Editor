@@ -1,5 +1,7 @@
 import { EmailTemplate } from '../../../components/email-template';
 import { Resend } from 'resend';
+import { ConvexHttpClient } from 'convex/browser';
+
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
