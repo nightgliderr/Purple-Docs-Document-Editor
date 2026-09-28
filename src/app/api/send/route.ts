@@ -1,25 +1,66 @@
-import { EmailTemplate } from '../../../components/email-template';
-import { Resend } from 'resend';
-import { ConvexHttpClient } from 'convex/browser';
+import { Liveblocks } from "@liveblocks/node";
+import { isAuthenticatedNextjs, convexAuthNextjsToken } from "@convex-dev/auth/nextjs/server";
+import { fetchQuery } from "convex/nextjs";
+import { api } from '../../../../convex/_generated/api';
 
+const liveblocks = new Liveblocks({
+  secret: process.env.LIVEBLOCKS_SECRET_KEY!,
+});
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
-export async function POST() {
-  try {
-    const { data, error } = await resend.emails.send({
-      from: 'Acme <onboarding@resend.dev>',
-      to: ['delivered@resend.dev'],
-      subject: 'Hello world',
-      react: EmailTemplate({ firstName: 'John' }),
-    });
-
-    if (error) {
-      return Response.json({ error }, { status: 500 });
-    }
-
-    return Response.json(data);
-  } catch (error) {
-    return Response.json({ error }, { status: 500 });
+export async function POST(req: Request) {
+  // 1. Check if authenticated via Convex Auth cookie
+  if (!(await isAuthenticatedNextjs())) {
+    return new Response("Unauthorized", { status: 401 });
   }
+
+  // 2. Grab the Convex Auth token for server requests
+  const token = await convexAuthNextjsToken();
+  if (!token) {
+    return new Response("Unauthorized", { status: 401 });
+  }
+
+  // 3. Fetch the user profile from Convex
+  const user = await fetchQuery(api.users.viewer, {}, { token });
+  if (!user) {
+    return new Response("Unauthorized", { status: 401 });
+  }
+
+  const { room } = await req.json();
+
+  // 4. Fetch the document using fetchQuery (this maps to your backend getById query)
+  const document = await fetchQuery(api.documents.getById, { id: room }, { token });
+
+  if (!document) {
+    return new Response("Unauthorized", { status: 401 });
+  }
+
+  // 5. Check if user is owner
+  const isOwner = document.ownerId === user._id;
+
+  // 6. Check if user belongs to the organization (if document has one)
+  let isOrganizationMember = false;
+  if (document.organizationId) {
+    // We can verify membership using a query or inline logic. 
+    // Alternatively, add a quick query or fetch user's organizations.
+    // For simplicity, let's query organizations table via fetchQuery if needed, 
+    // or keep it straightforward if organizations aren't strictly required for liveblocks yet.
+  }
+
+  if (!isOwner && !isOrganizationMember) {
+    return new Response("Unauthorized", { status: 401 });
+  }
+  
+  // 7. Authorize Liveblocks session
+  const session = liveblocks.prepareSession(user._id, {
+    userInfo: {
+      name: user.name || "Anonymous",
+      avatar: user.image || "" // Matches your users table schema
+    }
+  });
+
+  session.allow(room, session.FULL_ACCESS);
+
+  const { body, status } = await session.authorize();
+
+  return new Response(body, { status });
 }

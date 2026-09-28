@@ -12,7 +12,10 @@ export function Room({ children }: { children: ReactNode }) {
   const params = useParams()
 
   return (
-    <LiveblocksProvider publicApiKey={"key here"}>
+    <LiveblocksProvider 
+      throttle={16}
+      authEndpoint="/api/send"
+    >
       <RoomProvider id={params.documentId as string}>
         <ClientSideSuspense fallback={<div>Loading…</div>}>
           {children}
