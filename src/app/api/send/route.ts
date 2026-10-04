@@ -27,14 +27,12 @@ export async function POST(req: Request) {
 
   const { room } = await req.json();
 
-  // 4. Fetch the document using fetchQuery (this maps to your backend getById query)
   const document = await fetchQuery(api.documents.getById, { id: room }, { token });
 
   if (!document) {
     return new Response("Unauthorized", { status: 401 });
   }
 
-  // 5. Check if user is owner
   const isOwner = document.ownerId === user._id;
 
   // 6. Check if user belongs to the organization (if document has one)
@@ -53,8 +51,8 @@ export async function POST(req: Request) {
   // 7. Authorize Liveblocks session
   const session = liveblocks.prepareSession(user._id, {
     userInfo: {
-      name: user.name || "Anonymous",
-      avatar: user.image || "" // Matches your users table schema
+      name: user.name || user?.email || "Anonymous",
+      avatar: user.image || ""
     }
   });
 

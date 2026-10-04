@@ -10,7 +10,7 @@ import { BsFilePdf } from "react-icons/bs"
 import { useEditorStore } from "@/store/use-editor-store"
 import { UserProfileButton } from "@/components/profile-pic-button"
 import { OrganizationSwitcher } from "@/components/organization-switcher"
-
+import { Avatars } from "./avatars"
 
 export const Navbar = () => {
     const { editor } = useEditorStore()
@@ -189,7 +189,9 @@ export const Navbar = () => {
                </div>
             </div>
             <div className="flex gap-3 items-center pl-6">
-                <OrganizationSwitcher />
+                <Avatars />
+                <OrganizationSwitcher 
+                />
                 <UserProfileButton />
             </div>
         </nav>
