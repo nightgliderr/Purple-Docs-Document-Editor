@@ -11,6 +11,7 @@ import { useEditorStore } from "@/store/use-editor-store"
 import { UserProfileButton } from "@/components/profile-pic-button"
 import { OrganizationSwitcher } from "@/components/organization-switcher"
 import { Avatars } from "./avatars"
+import { Inbox } from "./inbox"
 
 export const Navbar = () => {
     const { editor } = useEditorStore()
@@ -190,6 +191,7 @@ export const Navbar = () => {
             </div>
             <div className="flex gap-3 items-center pl-6">
                 <Avatars />
+                <Inbox />
                 <OrganizationSwitcher 
                 />
                 <UserProfileButton />
