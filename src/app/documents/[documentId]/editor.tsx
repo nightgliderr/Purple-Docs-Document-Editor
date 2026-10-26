@@ -68,9 +68,7 @@ export const Editor = () => {
 
     extensions: [
         liveblocks,
-        StarterKit.configure({
-            history: false
-        }),
+        StarterKit.configure(),
         LineHeightExtension,
         FontSizeExtension,
         FontFamily,
