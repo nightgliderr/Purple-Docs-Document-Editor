@@ -40,11 +40,11 @@ export function Room({ children }: { children: ReactNode }) {
     <LiveblocksProvider 
       throttle={16}
       authEndpoint={async () => {
-        const endpoint = "/api/send/route"
+        const endpoint = "/api/liveblocks-auth"
         const room = params.documentId as string
 
         const response = await fetch(endpoint, {
-          method: "POST",
+          method: "POST", 
           body: JSON.stringify({room})
         })
         return await response.json()

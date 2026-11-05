@@ -1,8 +1,8 @@
-import { auth } from "../../../../convex/auth";
 import { preloadQuery } from "convex/nextjs";
 import { Id } from "../../../../convex/_generated/dataModel";
 import { Document } from "./document";
 import { api } from "../../../../convex/_generated/api";
+import { convexAuthNextjsToken } from "@convex-dev/auth/nextjs/server";
 
 interface DocumentIdPageProps { 
     params: Promise<{ documentId: Id<"documents">}>;
@@ -11,8 +11,7 @@ interface DocumentIdPageProps {
 const DocumentIdPage = async ({params}: DocumentIdPageProps) => {
     const { documentId } = await params;
 
-    const getToken = await auth() //TODO LATER
-    const token = await getToken({template: "convex"}) ?? undefined
+    const token = await convexAuthNextjsToken()
 
     if(!token) {
         throw new Error("Unauthorized")
