@@ -48,11 +48,18 @@ export async function POST(req: Request) {
     return new Response("Unauthorized", { status: 401 });
   }
   
+  // cursor color for users when collab
+  const name = user.name || user?.email || "Anonymous"
+  const nameToNumber = name.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  const hue = Math.abs(nameToNumber) % 360;
+  const color = `hsl(${hue}, 80%, 60%)`
+
   // 7. Authorize Liveblocks session
   const session = liveblocks.prepareSession(user._id, {
     userInfo: {
-      name: user.name || user?.email || "Anonymous",
-      avatar: user.image || ""
+      name,
+      avatar: user.image || "",
+      color,
     }
   });
 
