@@ -93,7 +93,7 @@ export const Editor = ({initialContent}: EditorProps) => {
         TableCell,
         TableHeader,
         Image,
-        ImageResize,
+        // ImageResize,
         Underline,
         Highlight.configure({
             multicolor: true

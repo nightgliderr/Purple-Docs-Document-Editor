@@ -24,7 +24,8 @@ export async function getUsers() {
     const users = response.map((user: any) => ({
         id: user._id,
         name: user.name ?? user?.email ?? "Anonymous",
-        avatar: user.image ?? user.avatar
+        avatar: user.image ?? user.avatar,
+        color: ""
     }))
 
     return users
