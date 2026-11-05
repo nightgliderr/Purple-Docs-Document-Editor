@@ -76,7 +76,9 @@ export const Editor = ({initialContent}: EditorProps) => {
 
     extensions: [
         liveblocks,
-        StarterKit.configure(),
+        StarterKit.configure({
+            history: false
+        }),
         LineHeightExtension,
         FontSizeExtension,
         FontFamily,

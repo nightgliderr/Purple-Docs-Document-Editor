@@ -16,6 +16,7 @@
     "@liveblocks/react": "^2.12.2",
     "@liveblocks/react-tiptap": "^2.12.2",
     "@liveblocks/react-ui": "^2.12.2",
+    "@liveblocks/yjs": "^2.12.2",
     "@radix-ui/react-accordion": "^1.2.20",
     "@radix-ui/react-alert-dialog": "^1.1.23",
     "@radix-ui/react-aspect-ratio": "^1.1.15",
@@ -87,6 +88,7 @@
     "tiptap-extension-resize-image": "^1.2.1",
     "vaul": "^1.1.2",
     "y-protocols": "^1.0.6",
+    "yjs": "^13.6.33",
     "zustand": "^5.0.1"
   },
   "devDependencies": {
