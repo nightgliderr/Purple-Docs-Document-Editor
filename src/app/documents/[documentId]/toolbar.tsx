@@ -276,12 +276,12 @@ const ImageButton = () => {
                     <ImageIcon className="size-4"/>
                 </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className=" p-2.5 flex items-center gap-x-2 z-50 bg-white shadow-md rounded-md">
-                <DropdownMenuItem onClick={onUpload}>
+            <DropdownMenuContent className=" p-2.5 flex flex-col gap-y-1 z-50 bg-white shadow-md rounded-md">
+                <DropdownMenuItem onClick={onUpload} className="text-xs py-1 px-2">
                     <UploadIcon className="size-4 mr-2"/>
                     Upload
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setIsDialogOpen(true)}>
+                <DropdownMenuItem onClick={() => setIsDialogOpen(true)} className="text-xs py-1 px-2">
                     <SearchIcon className="size-4 mr-2"/>
                     Paste Image URL
                 </DropdownMenuItem>

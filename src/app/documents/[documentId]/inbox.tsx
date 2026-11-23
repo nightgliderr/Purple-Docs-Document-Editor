@@ -57,7 +57,7 @@ const InboxMenu = () => {
                         ))}
                     </InboxNotificationList>
                 ) : (
-                    <div className="p-2 w-[400px] text-center text-sm text-muted-foreground">
+                    <div className="p-2 w-[400px] text-center text-sm text-muted-foreground bg-white">
                         No notifications
                     </div>
                 )}
