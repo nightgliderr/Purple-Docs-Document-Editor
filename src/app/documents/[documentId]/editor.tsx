@@ -37,7 +37,7 @@ export const Editor = ({initialContent}: EditorProps) => {
 
     const liveblocks = useLiveblocksExtension({
         initialContent,
-        offlineSupport_experimental: true
+       //offlineSupport_experimental: true
     })
     const { setEditor } = useEditorStore()
 
@@ -107,7 +107,6 @@ export const Editor = ({initialContent}: EditorProps) => {
             defaultProtocol: "https"
         })
     ],
-     content: '<p>Hello World!</p>',
     })
 
     return (
