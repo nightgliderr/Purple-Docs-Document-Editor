@@ -1,11 +1,11 @@
 "use client"
-import { Preloaded, usePreloadedQuery } from "convex/react";
+import { Preloaded, usePreloadedQuery, useMutation } from "convex/react";
 import { Editor } from "./editor"
 import { Navbar } from "./navbar";
 import { Room } from "./room";
 import { Toolbar } from "./toolbar";
 import { api } from "../../../../convex/_generated/api";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 
 interface DocumentProps { 
@@ -16,6 +16,8 @@ const DEFAULT_TITLE = "Purple Docs";
 
 export const Document = ({ preloadedDocument }: DocumentProps) => {
   const document = usePreloadedQuery(preloadedDocument);
+  const touchLastEdited = useMutation(api.documents.touchLastEdited);
+  const recordedOpenId = useRef<string | null>(null);
 
   useEffect(() => {
     const docTitle = document?.title?.trim();
@@ -25,6 +27,12 @@ export const Document = ({ preloadedDocument }: DocumentProps) => {
       window.document.title = DEFAULT_TITLE;
     };
   }, [document?.title]);
+  
+  useEffect(() => {
+    if (!document?._id || recordedOpenId.current === document._id) return;
+    recordedOpenId.current = document._id;
+    void touchLastEdited({ id: document._id });
+  }, [document?._id, touchLastEdited]);
 
   return (
     <Room>

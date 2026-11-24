@@ -6,7 +6,7 @@ import { useRef, useState } from "react"
 import { useSearchParam } from "@/hooks/use-search-param"
 
 export const SearchInput = () => {
-    const [search, setSearch ] = useSearchParam("search")
+    const [search, setSearch ] = useSearchParam()
     const [value, setValue] = useState(search)
     const inputRef = useRef<HTMLInputElement>(null)
 
@@ -33,7 +33,7 @@ export const SearchInput = () => {
                 <Input value={value}
                 onChange={handleChange}
                 placeholder="Search" 
-                className="md:text-base placeholder:text-neutral-800 px-14 w-full border-none focus-visible:shadow-[0_1px_1px_0_rgba(65,69,73,0.3),0_1px_3px_1pxrgba(65,69,73,0.15)] bg-[#F0F4F8] rounded-full h-[48px] focus-visible:ring-0 focus:bg-white"
+                className="md:text-base placeholder:text-neutral-800 px-14 w-full border-none focus-visible:shadow-[0_1px_1px_0_rgba(65,69,73,0.3),0_1px_3px_1pxrgba(65,69,73,0.15)] bg-[#F0F4F8] rounded-full h-[48px] focus-visible:ring-0 focus:bg-purple-100"
                 />
                 <Button
                 type="submit" 

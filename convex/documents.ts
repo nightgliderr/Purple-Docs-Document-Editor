@@ -90,7 +90,35 @@ export const get = query({
     }
 
     //personal docs
-    return await ctx.db.query("documents").withIndex("by_owner_id", (q) => q.eq("ownerId", userId)).paginate(paginationOpts);
+    return await ctx.db
+      .query("documents")
+      .withIndex("by_last_edited")
+      .order("desc")
+      .filter((q) => q.eq(q.field("ownerId"), userId))
+      .paginate(paginationOpts);
+  },
+});
+
+export const touchLastEdited = mutation({
+  args: { id: v.id("documents") },
+  handler: async (ctx, args) => {
+    const userId = await getAuthUserId(ctx);
+    if (!userId) {
+      throw new ConvexError("Unauthorized");
+    }
+
+    const document = await ctx.db.get(args.id);
+    if (!document) {
+      throw new ConvexError("Document Not Found");
+    }
+
+    if (document.ownerId !== userId) {
+      throw new ConvexError("Unauthorized");
+    }
+
+    return await ctx.db.patch(args.id, {
+      lastEdited: Date.now(),
+    });
   },
 });
 
