@@ -31,6 +31,7 @@ export const DocumentsTable = ({
                     <TableHead>Name</TableHead>
                     <TableHead>&nbsp;</TableHead>
                     <TableHead className="hidden md:table-cell">Shared</TableHead>
+                    <TableHead className="hidden md:table-cell">Last Opened</TableHead>
                     <TableHead className="hidden md:table-cell">Created At</TableHead>
                 </TableRow>
                </TableHeader>

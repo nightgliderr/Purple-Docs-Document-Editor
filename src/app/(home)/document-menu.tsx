@@ -23,7 +23,7 @@ export const DocumentMenu = ({
                 <MoreVertical className="size-4"/>
             </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
+        <DropdownMenuContent className="bg-white">
             <RenameDialog documentId={documentId} initialTitle={title}>
                 <DropdownMenuItem
                 onSelect={(e) => e.preventDefault()}

@@ -52,7 +52,8 @@ export const create = mutation({
       title: args.title ?? "Untitled Document",
       ownerId: userId,
       organizationId,
-      initialContent: args.initialContent
+      initialContent: args.initialContent,
+      lastEdited: Date.now()
     })
   }
 })
@@ -135,6 +136,9 @@ export const updateById = mutation({
     if(!ifOwner) {
      throw new ConvexError("Unauthorized")
     }
-    return await ctx.db.patch(args.id, {title: args.title})
+    return await ctx.db.patch(args.id, {
+      title: args.title, 
+      lastEdited: Date.now()
+    })
   }
 })

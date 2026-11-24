@@ -1,7 +1,7 @@
 import { TableCell, TableRow } from "@/components/ui/table";
 import { Doc } from "../../../convex/_generated/dataModel";
 import { SiGoogledocs } from "react-icons/si"
-import { Building2Icon, CircleUserIcon } from "lucide-react";
+import { Building2Icon, CircleUserIcon, Table } from "lucide-react";
 import { format } from "date-fns";
 import { DocumentMenu } from "./document-menu";
 import { useRouter } from "next/navigation";
@@ -29,6 +29,9 @@ export const DocumentRow = ({document}: DocumentRowProps) => {
                 <Building2Icon className="size-4" /> : 
                 <CircleUserIcon className="size-4"/>}
                 {document.organizationId ? "Organization" : "Personal"}
+            </TableCell>
+            <TableCell className="text-muted-foreground items-center gap-2">
+                {format(new Date(document.lastEdited ?? document._creationTime), "MMM dd, yyyy")}
             </TableCell>
             <TableCell className="text-muted-foreground hidden md:table-cell">
                 {format(new Date(document._creationTime), "MMM dd, yyyy")}

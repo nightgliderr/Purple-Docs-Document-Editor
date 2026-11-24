@@ -40,7 +40,7 @@ export const RenameDialog = ({documentId, initialTitle, children}: RenameDialogP
             <DialogTrigger asChild>
                 {children}
             </DialogTrigger>
-            <DialogContent onClick={(e) => e.stopPropagation()}>
+            <DialogContent onClick={(e) => e.stopPropagation()} className="bg-white">
                 <form onSubmit={onSubmit}>
                     <DialogHeader>
                         <DialogTitle>Remame Document</DialogTitle>
