@@ -23,14 +23,18 @@ export const RemoveDialog = ({documentId, children}: RemoveDialogProps) => {
             <AlertDialogTrigger asChild>
                 {children}
             </AlertDialogTrigger>
-            <AlertDialogContent onClick={(e) => e. stopPropagation()}>
+            <AlertDialogContent onClick={(e) => e. stopPropagation()}
+                className="bg-white">
                 <AlertDialogHeader>
                     <AlertDialogTitle>Are You Sure?</AlertDialogTitle>
                     <AlertDialogDescription>This action cannot be undone. This will permanently delete your document.</AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel onClick={(e) => e.stopPropagation()}>Cancel</AlertDialogCancel>
-                    <AlertDialogAction disabled={isRemoving} onClick={(e) => {
+                    <AlertDialogAction 
+                    className="text-red-600 border" 
+                    disabled={isRemoving} 
+                    onClick={(e) => {
                         e.stopPropagation()
                         setIsRemoving(true)
                         remove({id: documentId}).catch(() => toast.error("Something Went Wrong")).then(() => {

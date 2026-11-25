@@ -6,7 +6,7 @@ import { api } from "@/../convex/_generated/api";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { LogOut, Settings, User as UserIcon } from "lucide-react";
 import Image from "next/image";
-import { SignOut } from "@/app/SignOut/page";
+import { SignOut } from "@/components/sign-out";
 
 export function UserProfileButton() {
   const viewer = useQuery(api.users.viewer);

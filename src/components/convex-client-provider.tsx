@@ -2,8 +2,8 @@
 
 import { ConvexAuthNextjsProvider } from "@convex-dev/auth/nextjs";
 import { ConvexReactClient, Authenticated, Unauthenticated, AuthLoading } from "convex/react";
-import { SignIn } from "../app/SignIn/page";
-import { SignOut } from "../app/SignOut/page";
+import { SignIn } from "../components/sign-in";
+import { SignOut } from "../components/sign-out";
 
 import { ReactNode } from "react";
 import { FullscreenLoader } from "./fullscreen-loader";
