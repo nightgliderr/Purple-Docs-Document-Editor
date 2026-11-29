@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Google Docs Clone — Real-Time Collaborative Editor
 
-## Getting Started
+A real-time collaborative document editor built with **Next.js**, **Convex**, **Convex Auth**, and **Liveblocks**, deployed on **Vercel**.
 
-First, run the development server:
+🔗 **Live Demo:** [https://purple-docs.vercel.app](https://purple-docs.vercel.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Real-Time Collaboration:** Multi-user editing with live cursors, presence indicators, and user avatars via Liveblocks.
+- **Authentication & Profiles:** Email/password auth with `@convex-dev/auth` and custom user profiles.
+- **Organizations & Workspaces:** Personal and team workspaces with role-based membership (`owner`, `member`) and invites.
+- **Document Search & Management:** Real-time document creation, title search indexing, and last-edited tracking via Convex.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS, Radix UI
+- **Backend & Auth:** Convex, `@convex-dev/auth`
+- **Real-Time Sync:** Liveblocks
+- **Hosting:** Vercel & Convex Cloud
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How It Works
 
-## Deploy on Vercel
+- **Auth & Permissions:** `/api/liveblocks-auth` verifies the user's Convex Auth session token and checks document/organization ownership before issuing a Liveblocks room token.
+- **Reactive Data:** Convex queries and mutations sync document lists, titles, and workspace memberships automatically across clients.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Local Setup
+
+1. **Clone & install**
+   ```bash
+   git clone https://github.com/nightgliderr/realtime_editor.git
+   cd realtime_editor
+   npm install
+   ```
+2. **Add .env.local**
+    ```env
+    CONVEX_DEPLOYMENT=your-convex-deployment
+    NEXT_PUBLIC_CONVEX_URL=https://your-project.convex.cloud
+    NEXT_PUBLIC_CONVEX_SITE_URL=https://your-project.convex.site
+    LIVEBLOCKS_SECRET_KEY=your-liveblocks-secret-key
+    ```
+3. **Run Convex and Next.js**
+    ```bash
+    npx convex dev
+    npm run dev
+    ```
