@@ -38,10 +38,11 @@ export async function POST(req: Request) {
   // 6. Check if user belongs to the organization (if document has one)
   let isOrganizationMember = false;
   if (document.organizationId) {
-    // We can verify membership using a query or inline logic. 
-    // Alternatively, add a quick query or fetch user's organizations.
-    // For simplicity, let's query organizations table via fetchQuery if needed, 
-    // or keep it straightforward if organizations aren't strictly required for liveblocks yet.
+    isOrganizationMember = await fetchQuery(
+      api.organizations.isMemberOfOrganization,
+      { organizationId: document.organizationId },
+      { token }
+    );
   }
 
   if (!isOwner && !isOrganizationMember) {

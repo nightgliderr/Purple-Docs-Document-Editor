@@ -3,6 +3,28 @@ import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { getAuthUserId } from "@convex-dev/auth/server";
 
+export const isMemberOfOrganization = query({
+  args: {
+    organizationId: v.string(),
+  },
+  handler: async (ctx, { organizationId }) => {
+    const userId = await getAuthUserId(ctx);
+    if (!userId) return false;
+
+    const orgId = ctx.db.normalizeId("organizations", organizationId);
+    if (!orgId) return false;
+
+    const membership = await ctx.db
+      .query("organizationMembers")
+      .withIndex("by_user_and_org", (q) =>
+        q.eq("userId", userId).eq("organizationId", orgId)
+      )
+      .unique();
+
+    return Boolean(membership);
+  },
+});
+
 export const getUserOrganizations = query({
   args: {},
   handler: async (ctx) => {

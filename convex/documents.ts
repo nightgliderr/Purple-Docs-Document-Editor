@@ -1,7 +1,36 @@
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
-import { paginationOptsValidator } from "convex/server";
+import { paginationOptsValidator, GenericQueryCtx, GenericMutationCtx } from "convex/server";
 import { getAuthUserId } from "@convex-dev/auth/server"; 
+import { Id, DataModel } from "./_generated/dataModel";
+
+async function canAccessDocument(
+  ctx: GenericQueryCtx<DataModel> | GenericMutationCtx<DataModel>,
+  userId: Id<"users">,
+  document: { ownerId: string; organizationId?: string }
+) {
+  if (document.ownerId === userId) {
+    return true;
+  }
+
+  if (!document.organizationId) {
+    return false;
+  }
+
+  const orgId = ctx.db.normalizeId("organizations", document.organizationId);
+  if (!orgId) {
+    return false;
+  }
+
+  const membership = await ctx.db
+    .query("organizationMembers")
+    .withIndex("by_user_and_org", (q) =>
+      q.eq("userId", userId).eq("organizationId", orgId)
+    )
+    .unique();
+
+  return Boolean(membership);
+}
 
 export const getByIds = query({
   args: { ids: v.array(v.id("documents"))},
@@ -34,10 +63,13 @@ export const getById = query({
 });
 
 export const create = mutation({
-  args: { title: v.optional(v.string()), initialContent: v.optional(v.string()) },
+  args: { 
+    title: v.optional(v.string()), 
+    initialContent: v.optional(v.string()), 
+    organizationId: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
     const userId = await getAuthUserId(ctx)
-
     if(!userId) {
       throw new ConvexError("Unauthorized")
     }
@@ -46,12 +78,27 @@ export const create = mutation({
     if (!user) {
       throw new ConvexError("User not found");
     }
-    const organizationId = undefined
+    
+    if (args.organizationId) {
+      const orgId = ctx.db.normalizeId("organizations", args.organizationId);
+      if (!orgId) {
+        throw new ConvexError("Invalid organization");
+      }
+      const membership = await ctx.db
+        .query("organizationMembers")
+        .withIndex("by_user_and_org", (q) =>
+          q.eq("userId", userId).eq("organizationId", orgId)
+        )
+        .unique();
+      if (!membership) {
+        throw new ConvexError("Unauthorized");
+      }
+    }
 
     return await ctx.db.insert("documents", {
       title: args.title ?? "Untitled Document",
       ownerId: userId,
-      organizationId,
+      organizationId: args.organizationId,
       initialContent: args.initialContent,
       lastEdited: Date.now()
     })
@@ -59,14 +106,32 @@ export const create = mutation({
 })
 
 export const get = query({
-  args: { paginationOpts: paginationOptsValidator, search: v.optional(v.string())},
-  handler: async (ctx, {search, paginationOpts }) => {
+  args: { 
+    paginationOpts: paginationOptsValidator, 
+    search: v.optional(v.string()),
+    organizationId: v.optional(v.string())
+  },
+  handler: async (ctx, {search, paginationOpts, organizationId }) => {
     const userId = await getAuthUserId(ctx)
     if(!userId) {
       throw new ConvexError("Unauthorized")
     }
 
-    const organizationId = undefined
+    if (organizationId) {
+      const orgId = ctx.db.normalizeId("organizations", organizationId);
+      if (!orgId) {
+        throw new ConvexError("Invalid organization");
+      }
+      const membership = await ctx.db
+        .query("organizationMembers")
+        .withIndex("by_user_and_org", (q) =>
+          q.eq("userId", userId).eq("organizationId", orgId)
+        )
+        .unique();
+      if (!membership) {
+        throw new ConvexError("Unauthorized");
+      }
+    }
 
     //searching organization
     if(search && organizationId) {
@@ -112,7 +177,8 @@ export const touchLastEdited = mutation({
       throw new ConvexError("Document Not Found");
     }
 
-    if (document.ownerId !== userId) {
+    const allowed = await canAccessDocument(ctx, userId, document);
+    if (!allowed) {
       throw new ConvexError("Unauthorized");
     }
 
@@ -136,10 +202,8 @@ export const removeById = mutation({
       throw new ConvexError("Document Not Found")
     }
 
-    const ifOwner = document.ownerId === userId
-
-    if(!ifOwner) {
-     throw new ConvexError("Unauthorized")
+    if (document.ownerId !== userId) {
+      throw new ConvexError("Unauthorized");
     }
     return await ctx.db.delete(args.id)
   }
@@ -159,11 +223,11 @@ export const updateById = mutation({
       throw new ConvexError("Document Not Found")
     }
 
-    const ifOwner = document.ownerId === userId
-
-    if(!ifOwner) {
-     throw new ConvexError("Unauthorized")
+    const allowed = await canAccessDocument(ctx, userId, document);
+    if (!allowed) {
+      throw new ConvexError("Unauthorized");
     }
+
     return await ctx.db.patch(args.id, {
       title: args.title, 
       lastEdited: Date.now()
