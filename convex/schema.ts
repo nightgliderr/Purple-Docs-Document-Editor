@@ -14,7 +14,7 @@ export default defineSchema({
     organizationMembers: defineTable({
       userId: v.id("users"),
       organizationId: v.id("organizations"),
-      role: v.union(v.literal("owner"), v.literal("admin"), v.literal("member")),
+      role: v.union(v.literal("owner"), v.literal("member")),
     })
       .index("by_user_id", ["userId"])
       .index("by_organization_id", ["organizationId"])

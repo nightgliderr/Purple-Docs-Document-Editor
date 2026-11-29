@@ -56,7 +56,7 @@ export const Navbar = ({data}: NavbarProps) => {
 
         const content = editor.getJSON()
         const blob = new Blob([JSON.stringify(content)], {
-            type: "appication/json"
+            type: "application/json"
         })
         onDownload(blob, `${data.title}.json`)
     }
@@ -228,7 +228,7 @@ export const Navbar = ({data}: NavbarProps) => {
             <div className="flex gap-3 items-center pl-6">
                 <Avatars />
                 <Inbox />
-                <OrganizationSwitcher 
+                <OrganizationSwitcher documentOrgId={data?.organizationId}
                 />
                 <UserProfileButton />
             </div>
