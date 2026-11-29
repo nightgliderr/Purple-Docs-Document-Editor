@@ -25,7 +25,8 @@ export default defineSchema({
       email: v.string(),
       invitedBy: v.id("users"),
       status: v.string(),
-    }).index("by_org", ["organizationId"]),
+    }).index("by_org", ["organizationId"])
+      .index("by_email", ["email"]),
  
     documents: defineTable({
         title: v.string(),

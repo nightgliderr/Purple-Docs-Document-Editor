@@ -3,6 +3,40 @@ import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { getAuthUserId } from "@convex-dev/auth/server";
 
+
+
+export const declineOrganizationInvite = mutation({
+  args: {
+    inviteId: v.id("organizationInvites"),
+  },
+  handler: async (ctx, { inviteId }) => {
+    const userId = await getAuthUserId(ctx);
+    if (!userId) throw new Error("Unauthorized");
+
+    const user = await ctx.db.get(userId);
+    if (!user?.email) {
+      throw new Error("Signed-in user must have an email address");
+    }
+
+    const invite = await ctx.db.get(inviteId);
+    if (!invite) {
+      throw new Error("Invitation not found");
+    }
+
+    if (invite.status !== "pending") {
+      throw new Error(`Invitation is already ${invite.status}`);
+    }
+
+    if (invite.email.trim().toLowerCase() !== user.email.trim().toLowerCase()) {
+      throw new Error("This invitation is for a different email address");
+    }
+
+    await ctx.db.patch(invite._id, {
+      status: "declined",
+    });
+  },
+});
+
 export const acceptOrganizationInvite = mutation({
   args: {
     inviteId: v.id("organizationInvites"),
@@ -71,10 +105,14 @@ export const getMyPendingInvites = query({
 
     return Promise.all(
       pendingForUser.map(async (inv) => {
-        const org = await ctx.db.get(inv.organizationId);
+        const [org, inviter ] = await Promise.all([
+            ctx.db.get(inv.organizationId),
+            ctx.db.get(inv.invitedBy),
+        ])
         return {
           ...inv,
           organizationName: org?.name ?? "Organization",
+          invitedByEmail: inviter?.email ?? null
         };
       })
     );
