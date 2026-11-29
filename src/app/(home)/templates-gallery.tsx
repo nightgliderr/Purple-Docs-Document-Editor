@@ -2,7 +2,7 @@
 import { cn } from "@/lib/utils"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 import { templates } from "@/constants/templates";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { useState } from "react";
@@ -12,10 +12,15 @@ export const TemplatesGallery = () => {
     const router = useRouter();
     const create = useMutation(api.documents.create)
     const [isCreating, setIsCreating] = useState(false)
-
+    const organizationId = useSearchParams().get("orgId") ?? undefined;
+    
     const onTemplateClick = (title: string, initialContent: string) => {
         setIsCreating(true)
-        create({title, initialContent})
+        create({
+            title, 
+            initialContent, 
+            organizationId
+        })
             .catch(() => toast.error("Something Went Wrong"))
             .then((documentId) => {
                 toast.success("Document Created")

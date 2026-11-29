@@ -31,6 +31,7 @@ export const Navbar = ({data}: NavbarProps) => {
         mutation({
             title: "Untitled Document",
             initialContent: "",
+            organizationId: data.organizationId,
         })
         .catch(() => toast.error("Something went wrong"))
         .then((id) => {

@@ -1,10 +1,16 @@
 "use client"
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "convex/react";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { api } from "../../convex/_generated/api";
 
 export function OrganizationSwitcher() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const urlOrgId = searchParams.get("orgId") ?? undefined;
   const [activeOrgId, setActiveOrgId] = useState<string | undefined>(undefined);
   const [isModalOpen, setIsModalOpen] = useState(false);
   
@@ -13,6 +19,22 @@ export function OrganizationSwitcher() {
 
   const orgs = useQuery(api.organizations.getUserOrganizations);
   const createOrganization = useMutation(api.organizations.createOrganization);
+
+  useEffect(() => {
+    setActiveOrgId(urlOrgId);
+  }, [urlOrgId]);
+
+  const updateActiveOrg = (nextOrgId: string | undefined) => {
+    setActiveOrgId(nextOrgId);
+    const params = new URLSearchParams(searchParams.toString());
+    if (nextOrgId) {
+      params.set("orgId", nextOrgId);
+    } else {
+      params.delete("orgId");
+    }
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname);
+  };
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,7 +52,7 @@ export function OrganizationSwitcher() {
         inviteEmails: emailsArray,
       });
       
-      setActiveOrgId(newOrgId);
+      updateActiveOrg(newOrgId);
       
       setNewOrgName("");
       setInviteEmails("");
@@ -50,7 +72,7 @@ export function OrganizationSwitcher() {
           if (value === "create_new") {
             setIsModalOpen(true);
           } else {
-            setActiveOrgId(value === "personal" ? undefined : value);
+            updateActiveOrg(value === "personal" ? undefined : value);
           }
         }}
       >

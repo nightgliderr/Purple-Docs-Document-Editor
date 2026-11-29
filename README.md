@@ -4,6 +4,7 @@ A real-time collaborative document editor built with **Next.js**, **Convex**, **
 
 🔗 **Live Demo:** [https://purple-docs.vercel.app](https://purple-docs.vercel.app)
 
+**This is not a completed project and will experience numerous updates and fixes in the future.**
 ---
 
 ## Key Features
@@ -51,3 +52,9 @@ A real-time collaborative document editor built with **Next.js**, **Convex**, **
     npx convex dev
     npm run dev
     ```
+
+## Planned Features
+- Improving collaborative features
+- Adding profile customizations
+- Improving efficiency
+- Adding more editing features (Page sizes, Fonts, etc.)
