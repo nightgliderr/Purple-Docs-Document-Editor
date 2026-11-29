@@ -12,7 +12,7 @@ export function UserProfileButton() {
   const viewer = useQuery(api.users.viewer);
 
   const imageUrl = viewer?.image;
-  const userName = viewer?.name || "User";
+  const userName = viewer?.name || viewer?.email?.split("@")[0] || "User";
   const userEmail = viewer?.email || "";
 
   return (

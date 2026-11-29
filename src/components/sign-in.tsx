@@ -2,6 +2,7 @@
 
 import { useAuthActions } from "@convex-dev/auth/react";
 import { FormEvent, useState } from "react";
+import { getReadableAuthError } from "@/lib/auth-errors";
 
 export function SignIn() {
   const { signIn } = useAuthActions();
@@ -25,39 +26,11 @@ export function SignIn() {
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Could not complete sign in.";
-        setErrorMessage(message);
+        setErrorMessage(getReadableAuthError(error, step));
     } finally {
       setSubmitting(false);
     }
   }
-
-  /*async function handleVerifySubmit(
-    event: FormEvent<HTMLFormElement>,
-    email: string
-  ) {
-    event.preventDefault();
-    if (submitting) return;
-
-    setSubmitting(true);
-    setErrorMessage(null);
-
-    const formData = new FormData(event.currentTarget);
-    const code = String(formData.get("code") ?? "").trim();
-    formData.set("code", code);
-    formData.set("email", email);
-    formData.set("flow", "email-verification");
-
-    try {
-      await signIn("password", formData);
-    } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Could not verify code.";
-      setErrorMessage(message);
-    } finally {
-      setSubmitting(false);
-    }
-  }*/
-
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#F1F3F4] px-4">
       <div className="w-full max-w-md space-y-8 rounded-xl bg-white p-8 shadow-md border border-gray-100">
@@ -114,11 +87,31 @@ export function SignIn() {
               </div>
 
               <input name="flow" value={step} type="hidden" />
-
-              {errorMessage && (
+              {/*TODO: Make error message readable */}
+             {/* {errorMessage && (
                 <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 border border-red-200">
                   {errorMessage}
                 </p>
+              )}*/}
+              {errorMessage && (
+              <div
+              role="alert"
+              className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 border border-red-200"
+              >
+              <p>{errorMessage}</p>
+              {step === "signIn" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setErrorMessage(null);
+                    setStep("signUp");
+                  }}
+                  className="mt-1 font-medium underline hover:text-red-700"
+                >
+                  Create an account instead
+                </button>
+              )}
+              </div>
               )}
 
               <button
