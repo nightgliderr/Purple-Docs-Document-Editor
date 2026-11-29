@@ -8,11 +8,8 @@
  * @module
  */
 
-import type * as ResendOTP from "../ResendOTP.js";
-import type * as ResendOTPPasswordReset from "../ResendOTPPasswordReset.js";
 import type * as auth from "../auth.js";
 import type * as documents from "../documents.js";
-import type * as emails from "../emails.js";
 import type * as http from "../http.js";
 import type * as organizations from "../organizations.js";
 import type * as users from "../users.js";
@@ -24,11 +21,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  ResendOTP: typeof ResendOTP;
-  ResendOTPPasswordReset: typeof ResendOTPPasswordReset;
   auth: typeof auth;
   documents: typeof documents;
-  emails: typeof emails;
   http: typeof http;
   organizations: typeof organizations;
   users: typeof users;
