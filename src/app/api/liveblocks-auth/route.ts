@@ -52,8 +52,23 @@ export async function POST(req: Request) {
   // cursor color for users when collab
   const name = user.name || user?.email || "Anonymous"
   const nameToNumber = name.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const hue = Math.abs(nameToNumber) % 360;
-  const color = `hsl(${hue}, 80%, 60%)`
+
+  const PALETTE = [
+  "#e57373",
+  "#f06292",
+  "#ba68c8",
+  "#7986cb",
+  "#64b5f6",
+  "#4dd0e1",
+  "#4db6ac",
+  "#81c784",
+  "#dce775",
+  "#ffd54f",
+  "#ffb74d",
+  "#ff8a65",
+  ];
+
+  const color = PALETTE[Math.abs(nameToNumber) % PALETTE.length];
 
   // 7. Authorize Liveblocks session
   const session = liveblocks.prepareSession(user._id, {
