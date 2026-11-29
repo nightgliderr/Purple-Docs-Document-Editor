@@ -52,9 +52,26 @@ A real-time collaborative document editor built with **Next.js**, **Convex**, **
     npx convex dev
     npm run dev
     ```
+## Screenshots
+### User homepage
+<img width="800" alt="Screenshot 2026-11-29 at 2 19 28 PM" src="https://github.com/user-attachments/assets/5ec8f3a7-acc0-452c-9ac2-1843422ea885" />
+
+### User sign up page
+<img width="700" alt="user sign up page" src="https://github.com/user-attachments/assets/30c33a7d-601b-4ab7-a50d-05bcfce54035" />
+
+### Document page
+<img width="800" alt="Document page" src="https://github.com/user-attachments/assets/37ece242-99f7-4512-bb44-c876b582e129" />
+
+### Organization invitations 
+<img width="800" alt="Invitation on homepage" src="https://github.com/user-attachments/assets/c8f69fc9-d00a-49b7-8ad6-4883f7f187d8" />
+
+### Team Members on same document
+<img width="800" alt="Screenshot 2026-11-29 at 2 17 20 PM" src="https://github.com/user-attachments/assets/66170dc6-1e88-4c21-a4e8-2f797e5cdd5d" />
+<img width="800" alt="Screenshot 2026-11-29 at 2 17 40 PM" src="https://github.com/user-attachments/assets/23a146ab-8a85-409a-afe0-faf9c0f7c02e" />
 
 ## Planned Features
 - Improving collaborative features
 - Adding profile customizations
+- Improve user interface
 - Improving efficiency
 - Adding more editing features (Page sizes, Fonts, etc.)
